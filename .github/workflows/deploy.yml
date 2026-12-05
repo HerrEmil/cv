@@ -54,7 +54,14 @@ jobs:
             --exclude ".git/*" \
             --exclude ".github/*" \
             --exclude "*.html" \
+            --exclude "robots.txt" \
             --exclude "$IMMUTABLE_GLOB" \
+            --cache-control "public,max-age=86400"
+
+      - name: Publish robots.txt as plain text
+        run: |
+          aws s3 cp robots.txt "${S3_DEST}robots.txt" \
+            --content-type "text/plain; charset=utf-8" \
             --cache-control "public,max-age=86400"
 
       # HTML last: always revalidate so a fresh deploy is picked up immediately.
@@ -73,3 +80,21 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
             --paths "/*"
+
+      - name: Verify the deployed robots.txt
+        run: |
+          response=$(mktemp)
+          trap 'rm -f -- "$response"' EXIT
+          # CloudFront invalidation is asynchronous. Check the public URL until
+          # the new object reaches the edge.
+          for attempt in {1..12}; do
+            if content_type=$(curl --fail --silent --show-error --max-time 10 \
+              --output "$response" --write-out '%{content_type}' https://cv.herremil.com/robots.txt); then
+              case "$content_type" in
+                text/plain|text/plain\;*) if cmp -s robots.txt "$response"; then exit 0; fi ;;
+              esac
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 10; fi
+          done
+          echo 'Expected the deployed robots.txt to match the plain-text source file.' >&2
+          exit 1
