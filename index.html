@@ -160,7 +160,7 @@
       }
       @page {
         size: auto;
-        margin: 0;
+        margin: 14mm 0;
       }
       /* On narrow screens the sheets flow as one continuous document, so
          collapse the seams between them to the normal entry spacing. */
@@ -177,9 +177,7 @@
       }
       @media screen and (min-width: 793px) {
         .a4 {
-          /* Fixed A4 height only where the page-sheet look applies; on narrow
-             screens text wraps taller and a fixed height would clip content. */
-          height: 1123px;
+          min-height: 1123px;
           margin: 20px auto;
           padding: 75px;
           max-width: 793px;
@@ -194,11 +192,14 @@
           flex-wrap: nowrap;
           text-align: left;
         }
+        .a4 + .a4 .main > section:first-child {
+          margin-top: 0;
+        }
       }
-      @media print and (min-width: 793px) {
+      @media print {
         .a4 {
+          --entry-gap: 1em;
           padding: 0 75px;
-          max-width: 793px;
         }
       }
       h2 span {
@@ -287,6 +288,13 @@
             </p>
           </section>
 
+        </section>
+      </div>
+    </div>
+
+    <div class="a4">
+      <div class="main">
+        <section>
           <section>
             <h2>
               Software Engineer, Neo4j
@@ -315,13 +323,6 @@
             </ul>
           </section>
 
-        </section>
-      </div>
-    </div>
-
-    <div class="a4">
-      <div class="main">
-        <section>
           <section>
             <h2>
               Developer, Apsis
@@ -411,6 +412,13 @@
             </ul>
           </section>
 
+        </section>
+      </div>
+    </div>
+
+    <div class="a4">
+      <div class="main">
+        <section>
           <section>
             <h2>
               QA tester, Guerrilla Games
@@ -422,13 +430,6 @@
             </p>
           </section>
 
-        </section>
-      </div>
-    </div>
-
-    <div class="a4">
-      <div class="main">
-        <section>
           <section>
             <h2>
               Supervisor, U-TRAX
