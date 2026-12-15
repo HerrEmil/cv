@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths-ignore:
       - "**/*.md"
+  # This repo pushes straight to main, so pull requests alone would never
+  # run the gate.
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
 
 jobs:
   perf:
