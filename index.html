@@ -162,6 +162,12 @@
         size: auto;
         margin: 14mm 0;
       }
+      @media screen {
+        address a {
+          display: block;
+          min-height: 24px;
+        }
+      }
       /* On narrow screens the sheets flow as one continuous document, so
          collapse the seams between them to the normal entry spacing. */
       @media screen and (width < 793px) {
